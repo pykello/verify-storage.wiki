@@ -37,3 +37,13 @@ ubi@vmm2p0hx:~$ hexdump out/18-45428-f0df10e7d67a25b6c8c47914bcac25776b462833294
 *
 0002850
 ```
+
+```
+ubi@vmm2p0hx:~$ F=out/18-45428-f0df10e7d67a25b6c8c47914bcac25776b4628332945aaa6a71a496c6505e18a
+ubi@vmm2p0hx:~$ filefrag -v $F
+Filesystem type is: ef53
+File size of out/18-45428-f0df10e7d67a25b6c8c47914bcac25776b4628332945aaa6a71a496c6505e18a is 10320 (3 blocks of 4096 bytes)
+ ext:     logical_offset:        physical_offset: length:   expected: flags:
+   0:        0..       2:   19110454..  19110456:      3:             last,eof
+out/18-45428-f0df10e7d67a25b6c8c47914bcac25776b4628332945aaa6a71a496c6505e18a: 1 extent found
+```
