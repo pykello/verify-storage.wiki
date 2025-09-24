@@ -1,6 +1,15 @@
 Welcome to the verify-storage wiki!
 
 ```
+> st = Prog::Vm::Nexus.assemble(
+    key, p.id, name: "vm-gh2", size: "standard-8",
+    location_id: Location::HETZNER_FSN1_ID,
+    boot_image: "github-ubuntu-2404",
+    storage_volumes: [{}, { size_gib: 100 }],
+    enable_ip4: true)
+```
+
+```
 $ target/debug/create --threads 32 --min-size 1k --max-size 16k --threshold 20G --dir ../out/
 
 $ target/debug/verify --threads 32 --dir ../out/ > ../verify.out
