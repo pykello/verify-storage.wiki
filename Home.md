@@ -52,4 +52,6 @@ Python 3.12.3 (main, Jun 18 2025, 17:59:45) [GCC 13.3.0] on linux
 Type "help", "copyright", "credits" or "license" for more information.
 >>> (19110454*4096)/1024/1024/1024
 72.90059661865234
+>>> (19110454*4096)/1024/1024
+74650.2109375
 ```
