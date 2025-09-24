@@ -46,4 +46,10 @@ File size of out/18-45428-f0df10e7d67a25b6c8c47914bcac25776b4628332945aaa6a71a49
  ext:     logical_offset:        physical_offset: length:   expected: flags:
    0:        0..       2:   19110454..  19110456:      3:             last,eof
 out/18-45428-f0df10e7d67a25b6c8c47914bcac25776b4628332945aaa6a71a496c6505e18a: 1 extent found
+
+ubi@vmm2p0hx:~$ python3
+Python 3.12.3 (main, Jun 18 2025, 17:59:45) [GCC 13.3.0] on linux
+Type "help", "copyright", "credits" or "license" for more information.
+>>> (19110454*4096)/1024/1024/1024
+72.90059661865234
 ```
