@@ -1,0 +1,30 @@
+Welcome to the verify-storage wiki!
+
+```
+$ target/debug/create --threads 32 --min-size 1k --max-size 16k --threshold 20G --dir ../out/
+
+$ target/debug/verify --threads 32 --dir ../out/ > ../verify.out
+Summary: ok=2457908, mismatch=9528, badname=0, error=0
+Error: verification failed for 9528 file(s)
+```
+
+```
+ubi@vmm2p0hx:~$ grep MISMATCH verify.out | head
+MISMATCH  ../out/18-45428-f0df10e7d67a25b6c8c47914bcac25776b4628332945aaa6a71a496c6505e18a  (expected from name: f0df10e7d67a25b6c8c47914bcac25776b4628332945aaa6a71a496c6505e18a)
+MISMATCH  ../out/27-38248-ea43046f6356482361b86966120bccf581c52049c853989b7f59b3c4388c3ca1  (expected from name: ea43046f6356482361b86966120bccf581c52049c853989b7f59b3c4388c3ca1)
+MISMATCH  ../out/14-50291-5beffda18165014f47f5418e5361eeaeb016b576cd4de0f01b07992fc2d7a67f  (expected from name: 5beffda18165014f47f5418e5361eeaeb016b576cd4de0f01b07992fc2d7a67f)
+MISMATCH  ../out/7-67271-6da4e2303ac0377584a028320ab17bc51ec0c10990963333c63202100f540fb2  (expected from name: 6da4e2303ac0377584a028320ab17bc51ec0c10990963333c63202100f540fb2)
+MISMATCH  ../out/20-40569-4f57126b99f252016f60e70ae89ef5bf8a14ff5b5f1d6e4be3f346f6b0a6fef1  (expected from name: 4f57126b99f252016f60e70ae89ef5bf8a14ff5b5f1d6e4be3f346f6b0a6fef1)
+MISMATCH  ../out/24-24480-8ef93444203cb18e7713b934b03b230628cc33079f4b945e581a2a7a1ec46451  (expected from name: 8ef93444203cb18e7713b934b03b230628cc33079f4b945e581a2a7a1ec46451)
+MISMATCH  ../out/18-61702-a3da935cf2d1a5f1b4f3c01815c5db5e25e24490c65ca417faaec2c47269f781  (expected from name: a3da935cf2d1a5f1b4f3c01815c5db5e25e24490c65ca417faaec2c47269f781)
+MISMATCH  ../out/11-4257-305c4750dcb78cda2c4fc63a4899c29f83c48f62f9a36bbbfb9b43568d68c8cb  (expected from name: 305c4750dcb78cda2c4fc63a4899c29f83c48f62f9a36bbbfb9b43568d68c8cb)
+MISMATCH  ../out/4-32791-f8a3fec73d9ff2af8969e86c7cedc31aca4ec8e3b4829fe86202f9e8f19b4489  (expected from name: f8a3fec73d9ff2af8969e86c7cedc31aca4ec8e3b4829fe86202f9e8f19b4489)
+MISMATCH  ../out/5-42558-5772db7316baf6d77be22e529877f8918f09ac5ddc2d2a0391156ad851800d0e  (expected from name: 5772db7316baf6d77be22e529877f8918f09ac5ddc2d2a0391156ad851800d0e)
+```
+
+```
+ubi@vmm2p0hx:~$ hexdump out/18-45428-f0df10e7d67a25b6c8c47914bcac25776b4628332945aaa6a71a496c6505e18a
+0000000 0000 0000 0000 0000 0000 0000 0000 0000
+*
+0002850
+```
