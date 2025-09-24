@@ -47,11 +47,28 @@ File size of out/18-45428-f0df10e7d67a25b6c8c47914bcac25776b4628332945aaa6a71a49
    0:        0..       2:   19110454..  19110456:      3:             last,eof
 out/18-45428-f0df10e7d67a25b6c8c47914bcac25776b4628332945aaa6a71a496c6505e18a: 1 extent found
 
-ubi@vmm2p0hx:~$ python3
-Python 3.12.3 (main, Jun 18 2025, 17:59:45) [GCC 13.3.0] on linux
-Type "help", "copyright", "credits" or "license" for more information.
->>> (19110454*4096)/1024/1024/1024
-72.90059661865234
->>> (19110454*4096)/1024/1024
-74650.2109375
+```
+
+```
+[root@vh... ~]# grep "vhost-backend.845632.* Enqueueing" /var/log/syslog | awk '{print $(NF-2)}' | sort | uniq -d
+10087
+11590
+11881
+11923
+11960
+11993
+...
+
+```
+[root@vh... ~#] grep "vhost-backend.845632.*76543" /var/log/syslog
+2025-09-24T20:55:44.620025+00:00  ...::stripe_fetcher Enqueueing stripe 76543 for fetch
+2025-09-24T20:55:44.620915+00:00  ...::stripe_fetcher Stripe 76543 write completed, flushing...
+2025-09-24T20:55:44.620956+00:00  ...::stripe_fetcher Fetch completed for stripe 76543, success=true
+2025-09-24T20:55:44.620984+00:00  ...::metadata_flusher Writing request: stripe 76543, kind SetFetched, header 1, sector: 150
+2025-09-24T20:55:44.624591+00:00  ...::stripe_fetcher Enqueueing stripe 76543 for fetch
+2025-09-24T20:55:44.624743+00:00  ...::metadata_flusher Stripe 76543 metadata updated with header 1
+2025-09-24T20:55:44.625616+00:00  ...::stripe_fetcher Stripe 76543 write completed, flushing...
+2025-09-24T20:55:44.625646+00:00  ...::stripe_fetcher Fetch completed for stripe 76543, success=true
+2025-09-24T20:55:44.625674+00:00  ...::metadata_flusher Writing request: stripe 76543, kind SetFetched, header 1, sector: 150
+2025-09-24T20:55:44.625720+00:00  ...::metadata_flusher Stripe 76543 metadata updated with header 1
 ```
