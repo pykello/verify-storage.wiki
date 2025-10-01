@@ -17,6 +17,9 @@ tar xzf verify-storage.tar.gz
 ```
 $ time ./create --threads 32 --min-size 1k --max-size 16k --threshold 2G
 
+$ sudo sync
+$ echo 3 | sudo tee /proc/sys/vm/drop_caches  
+
 $ time ./verify --threads 32 > ../verify.out
 Summary: ok=2457908, mismatch=9528, badname=0, error=0
 Error: verification failed for 9528 file(s)
