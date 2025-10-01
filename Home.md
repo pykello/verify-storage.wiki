@@ -10,9 +10,14 @@ Welcome to the verify-storage wiki!
 ```
 
 ```
-$ target/debug/create --threads 32 --min-size 1k --max-size 16k --threshold 20G --dir ../out/
+wget https://github.com/pykello/verify-storage/releases/download/v1.0/verify-storage.tar.gz
+tar xzf verify-storage.tar.gz
+```
 
-$ target/debug/verify --threads 32 --dir ../out/ > ../verify.out
+```
+$ time ./create --threads 32 --min-size 1k --max-size 16k --threshold 2
+
+$ time ./verify --threads 32 > ../verify.out
 Summary: ok=2457908, mismatch=9528, badname=0, error=0
 Error: verification failed for 9528 file(s)
 ```
