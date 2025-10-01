@@ -1,8 +1,14 @@
 Welcome to the verify-storage wiki!
 
 ```
-> st = Prog::Vm::Nexus.assemble(
-    key, p.id, name: "vm-gh2", size: "standard-8",
+> st1 = Prog::Vm::Nexus.assemble(
+    key, p.id, name: "vm1", size: "standard-8",
+    location_id: Location::HETZNER_FSN1_ID,
+    boot_image: "github-ubuntu-2404",
+    storage_volumes: [{}, { size_gib: 100 }],
+    enable_ip4: true)
+> st2 = Prog::Vm::Nexus.assemble(
+    key, p.id, name: "vm2", size: "standard-8",
     location_id: Location::HETZNER_FSN1_ID,
     boot_image: "github-ubuntu-2404",
     storage_volumes: [{}, { size_gib: 100 }],
